@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><script>(function(){var a=false;try{a=sessionStorage.getItem('ktaneApp')==='1';}catch(e){}
+if(!a&&(location.search.indexOf('app=1')>=0||document.referrer.indexOf('android-app://')===0)){a=true;try{sessionStorage.setItem('ktaneApp','1');}catch(e){}}
+if(a)document.documentElement.classList.add('isapp');})();</script><style>html.isapp .plyrow,html.isapp .plyc,html.isapp .plys,html.isapp .soc-gp,html.isapp [data-end="pix"],html.isapp .go.pp,html.isapp .installBtn{display:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bomb Defusal Manual · interactive site</title>
 <meta name="claude:search" content="Animated, interactive Keep Talking and Nobody Explodes manual (version 1, code 241, English game), in a 3D cartoon style. Menu with every module, blinking LEDs, a running timer, bomb info, strike counter and a helper mode that solves wires, the button, keypads, Simon Says, Who's on First, memory, Morse, mazes, passwords and knobs. Mark modules as disarmed and print in color.">
 <meta property="og:type" content="website"><meta property="og:title" content="Bomb Defusal Manual · Keep Talking and Nobody Explodes">
@@ -2318,4 +2320,13 @@ document.addEventListener('pointerdown', e => { const t = e.target.closest('.tb,
   });
 })();
 </script>
-</body></html>
+<script>(function(){if(!document.documentElement.classList.contains('isapp'))return;
+function run(){
+ document.querySelectorAll('.plyrow,.plyc').forEach(function(e){var w=e.closest('.trwrap,.trfim,.row');if(w&&w.children.length===1)w.style.display='none';});
+ document.querySelectorAll('.fpix').forEach(function(e){var g=e.closest('.g2');if(g)g.style.display='none';});
+ document.querySelectorAll('a[href="./"],a[href="index.html"]').forEach(function(a){a.setAttribute('href','app.html');});
+ var en=(document.documentElement.lang||'').indexOf('en')===0;
+ var ih=document.querySelector('.ihome');if(ih)ih.textContent=en?'\u25C0 Home':'\u25C0 In\u00edcio';
+ var sh=document.querySelector('.sidehome');if(sh)sh.textContent=en?'\u25C0 App home':'\u25C0 In\u00edcio do app';
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();</script></body></html>

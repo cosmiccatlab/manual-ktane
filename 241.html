@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><script>(function(){var a=false;try{a=sessionStorage.getItem('ktaneApp')==='1';}catch(e){}
+if(!a&&(location.search.indexOf('app=1')>=0||document.referrer.indexOf('android-app://')===0)){a=true;try{sessionStorage.setItem('ktaneApp','1');}catch(e){}}
+if(a)document.documentElement.classList.add('isapp');})();</script><style>html.isapp .plyrow,html.isapp .plyc,html.isapp .plys,html.isapp .soc-gp,html.isapp [data-end="pix"],html.isapp .go.pp,html.isapp .installBtn{display:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manual de Desarme de Bombas · site interativo</title>
-<meta name="claude:search" content="Site interativo e animado do manual de Keep Talking and Nobody Explodes (versão 1, código 241, jogo em inglês) em português, no visual cartoon 3D dos módulos. Tem menu com todos os módulos, LEDs piscando, timer correndo, ficha da bomba, contador de erros e um modo ajudante que resolve fios, botão, teclados, Mestre Mandou, Who's on First, memória, morse, labirintos, senhas e controladores. Dá para marcar módulos desarmados e imprimir colorido.">
+<meta name="claude:search" content="Site interativo e animado do manual de Keep Talking and Nobody Explodes (versão 1, código 241, jogo em inglês) em português, no visual cartoon 3D dos módulos. Tem menu com todos os módulos, LEDs piscando, timer correndo, ficha da bomba, contador de erros e um modo ajudante que resolve fios, botão, teclados, Genius, Who's on First, memória, morse, labirintos, senhas e controladores. Dá para marcar módulos desarmados e imprimir colorido.">
 <meta property="og:type" content="website"><meta property="og:title" content="Manual de Desarme de Bombas · Keep Talking and Nobody Explodes">
 <meta property="og:description" content="Manual colorido e interativo do KTANE (v1, código 241) em português, com módulos jogáveis e modo ajudante.">
 <meta property="og:image" content="https://cosmiccatlab.github.io/manual-ktane/og.jpg"><meta property="og:url" content="https://cosmiccatlab.github.io/manual-ktane/241.html"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2c3a49"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -2319,4 +2321,13 @@ document.addEventListener('pointerdown', e => { const t = e.target.closest('.tb,
   });
 })();
 </script>
-</body></html>
+<script>(function(){if(!document.documentElement.classList.contains('isapp'))return;
+function run(){
+ document.querySelectorAll('.plyrow,.plyc').forEach(function(e){var w=e.closest('.trwrap,.trfim,.row');if(w&&w.children.length===1)w.style.display='none';});
+ document.querySelectorAll('.fpix').forEach(function(e){var g=e.closest('.g2');if(g)g.style.display='none';});
+ document.querySelectorAll('a[href="./"],a[href="index.html"]').forEach(function(a){a.setAttribute('href','app.html');});
+ var en=(document.documentElement.lang||'').indexOf('en')===0;
+ var ih=document.querySelector('.ihome');if(ih)ih.textContent=en?'\u25C0 Home':'\u25C0 In\u00edcio';
+ var sh=document.querySelector('.sidehome');if(sh)sh.textContent=en?'\u25C0 App home':'\u25C0 In\u00edcio do app';
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();</script></body></html>
