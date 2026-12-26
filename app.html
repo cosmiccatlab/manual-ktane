@@ -3,7 +3,7 @@
 <title>Manual de Desarme · app</title>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#2c3a49"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
 <style>
-html,body{background:#141b24}
+html,body{background:#141b24;overflow-x:hidden;overscroll-behavior-x:none}
 #boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;font-family:'Fredoka','Nunito',sans-serif;color:#fff}
 #boot .dr,#boot .dl2{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(circle at 100% 45%,#2c3a49 0,#18212c 55%,#121820 100%);transition:transform .75s cubic-bezier(.7,0,.25,1)}
 #boot .dl2{left:0;border-right:14px solid;border-image:repeating-linear-gradient(-45deg,#ffc82e 0 14px,#17202b 14px 28px) 14}
@@ -28,7 +28,7 @@ html,body{background:#141b24}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 </head><body data-lang="pt">
-<div id="boot"><div class="dl2"></div><div class="dr"></div><div class="bc"><div class="glow"></div><img class="bi" src="icon-512.png" alt=""><div class="bt">MANUAL DE DESARME</div><div class="bar"><div class="fill"></div></div><div class="bm"></div><div class="bs" hidden></div><button class="bk" hidden></button></div></div>
+<div id="boot"><div class="dl2"></div><div class="dr"></div><div class="bc"><div class="glow"></div><img class="bi" src="icon-512.png" alt=""><div class="bt">MANUAL DE DESARME</div><div class="bar"><div class="fill"></div></div><div class="bm"></div><div class="bs" hidden></div><button class="bk" hidden></button></div></div><script>try{if(sessionStorage.getItem("ktaneBootSess")==="1"){document.getElementById("boot").className="gone";document.documentElement.classList.add("nob");}}catch(e){}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#17202b;--yellow:#ffc82e;--red:#e8392f;--blue:#2f7de1;--cream:#fff8e8;--steel:#c3d0da}
@@ -371,7 +371,7 @@ document.addEventListener('pointerdown', e => { const t = e.target.closest('.tb,
 (function(){
   try { sessionStorage.setItem('ktaneApp', '1'); } catch (e) {}
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const SIZES = {"241": 1852719, "622": 1843505, "en": 1862788};
+  const SIZES = {"241": 1852865, "622": 1843651, "en": 1862934};
   let lang = null; try { lang = localStorage.getItem('ktaneLang'); } catch (e) {}
   if (!lang) lang = (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
   let last = null; try { last = localStorage.getItem('ktaneVer'); } catch (e) {}
@@ -380,6 +380,8 @@ document.addEventListener('pointerdown', e => { const t = e.target.closest('.tb,
   const L = () => T[lang];
   // ---------- abertura ----------
   const boot = $('#boot'), fill = boot.querySelector('.fill'), bm = boot.querySelector('.bm');
+  const skipBoot = document.documentElement.classList.contains('nob');
+  try { sessionStorage.setItem('ktaneBootSess', '1'); } catch (e) {}
   let seen = false; try { seen = localStorage.getItem('ktaneBooted') === '1'; } catch (e) {}
   const MIN = seen ? 900 : 1700, t0 = performance.now();
   let p = 4, mi = 0, done = false;
@@ -396,7 +398,8 @@ document.addEventListener('pointerdown', e => { const t = e.target.closest('.tb,
     try { localStorage.setItem('ktaneBooted', '1'); } catch (e) {} }
   const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r));
   const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-  Promise.race([Promise.all([loaded, fonts]), new Promise(r => setTimeout(r, 15000))]).then(() => setTimeout(finish, Math.max(0, MIN - (performance.now() - t0))));
+  if (skipBoot) { done = true; clearInterval(tick); clearInterval(msg); clearTimeout(slow); clearTimeout(skip); document.body.classList.add('ready'); }
+  else Promise.race([Promise.all([loaded, fonts]), new Promise(r => setTimeout(r, 15000))]).then(() => setTimeout(finish, Math.max(0, MIN - (performance.now() - t0))));
   // ---------- idioma, abas, continuar ----------
   function tab(scope, t){ scope.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === t)); scope.querySelectorAll('.tp').forEach(x => x.hidden = x.dataset.tp !== t); }
   function setLang(l){ lang = l; document.body.dataset.lang = l; document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
